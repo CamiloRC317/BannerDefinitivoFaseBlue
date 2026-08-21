@@ -1,0 +1,398 @@
+    <!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Configuracion basica del documento y enlace a la hoja de estilos principal. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dulcería ADSO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Luckiest+Guy&family=Marko+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header fijo: en escritorio/tablet muestra navegacion completa; en movil usa menu hamburguesa. -->
+    <header>
+        <!-- Checkbox invisible que controla el estado abierto/cerrado del menu movil sin JavaScript. -->
+        <input type="checkbox" id="menu-header" class="menu-toggle" aria-label="Abrir menu">
+ 
+        <!-- Boton hamburguesa visible solo en movil cuando el menu esta cerrado. -->
+        <label for="menu-header" class="boton-menu" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+ 
+        <!-- Boton X visible dentro del overlay movil; cierra el menu al desmarcar el checkbox. -->
+        <label for="menu-header" class="cerrar-menu" aria-label="Cerrar menu">X</label>
+ 
+        <!-- Navegacion principal. Sus grupos permiten distribuir enlaces alrededor del logo en PC. -->
+        <nav class="navegacion" aria-label="Navegacion principal">
+            <!-- Enlaces ubicados a la izquierda del logo en escritorio. -->
+            <div class="enlaces-izquierda">
+                <a href="" class="enlace-activo">Dulcería</a>
+                <a href="">Preferenciales</a>
+                <a href="">Canastas</a>
+            </div>
+ 
+            <!-- Logo central del sitio. En movil permanece visible en el header cerrado. -->
+            <div class="logo">
+                <img src="assets/iconsheader/logo.png" alt="Logo Principal">
+            </div>
+ 
+            <!-- Enlace ubicado a la derecha del logo en escritorio. -->
+            <div class="enlaces-derecha">
+                <a href="">Sobre Nosotros</a>
+            </div>
+        </nav>
+ 
+        <!-- Iconos de acciones del header: pedidos, carrito y usuario. -->
+        <div class="iconos">
+            <a href=""><img src="assets/iconsheader/Icono pedidos.png" alt="Pedidos"></a>
+            <a href=""><img src="assets/iconsheader/Icono carrito.png" alt="Carrito"></a>
+            <a href=""><img src="assets/iconsheader/Icono user.png" alt="Usuario"></a>
+        </div>
+    </header>
+ 
+    <!-- Contenido principal de la pagina. -->
+    <main>
+        <!-- =================================================================
+             BANNER / SLIDER PRINCIPAL (antes "banner-carrusel").
+             Contenido fusionado desde index2.html, index2.css e index2.js.
+             Se cambio el <main class="anuncio"> original por un <div>
+             porque una pagina HTML solo puede tener un <main>.
+        ================================================================== -->
+        <section class="seccion-banner-slider" aria-label="Banners destacados">
+            <div class="anuncio">
+ 
+                <!-- ESCENA 1 - BOLSA -->
+                <section class="escena escena-uno activa" id="escenaUno">
+                    <div class="contenido">
+                        <p class="titulo-pequeno">TRULULU PRESENTA</p>
+                        <h1>
+                            ¡ÁCIDAMENTE<br>
+                            <span>IRRESISTIBLES!</span>
+                        </h1>
+                        <p class="descripcion">
+                            Una explosión de sabor ácido, dulce y divertida en cada mordida.
+                        </p>
+                    </div>
+ 
+                    <!-- CÍRCULO CON RAYOS ELÉCTRICOS DENTRO -->
+                    <div class="orbita-producto">
+                        <canvas class="canvas-electrico" id="canvas1"></canvas>
+ 
+                        <div class="contenedor-producto" id="producto1">
+                            <img src="./banner-js-avance2/banner-js-avance/img/ProductoBolsa.png" alt="Bolsa Trululu Ácida">
+                        </div>
+                    </div>
+ 
+                    <div class="texto-carga" id="textoCarga1">CARGANDO...</div>
+                </section>
+ 
+                <!-- ESCENA 2 - GOMITAS -->
+                <section class="escena escena-dos" id="escenaDos">
+                    <div class="contenido">
+                        <p class="titulo-pequeno">TRULULU PRESENTA</p>
+                        <h1>
+                            GOMITAS<br>
+                            <span>EXPLOSIVAS!</span>
+                        </h1>
+                        <p class="descripcion">
+                            Suaves por fuera, ácidas por dentro. Una fiesta de sabor en cada gomita.
+                        </p>
+                    </div>
+ 
+                    <div class="orbita-producto">
+                        <canvas class="canvas-electrico" id="canvas2"></canvas>
+ 
+                        <div class="contenedor-producto" id="producto2">
+                            <img src="./banner-js-avance2/banner-js-avance/img/trululu rosa.png" alt="Gomita Trululu Ácida">
+                        </div>
+                    </div>
+ 
+                    <div class="texto-carga" id="textoCarga2">CARGANDO...</div>
+                </section>
+ 
+                <!-- ESCENA 3 - PALETA -->
+                <section class="escena escena-tres" id="escenaTres">
+                    <div class="contenido">
+                        <p class="titulo-pequeno">TRULULU PRESENTA</p>
+                        <h1>
+                            PALETA<br>
+                            <span>ÁCIDA TOTAL!</span>
+                        </h1>
+                        <p class="descripcion">
+                            El clásico de siempre, ahora con una descarga extra de sabor ácido.
+                        </p>
+                    </div>
+ 
+                    <div class="orbita-producto">
+                        <canvas class="canvas-electrico" id="canvas3"></canvas>
+ 
+                        <div class="contenedor-producto" id="producto3">
+                            <img src="./banner-js-avance2/banner-js-avance/img/trululuverda.png" alt="Paleta Trululu Ácida">
+                        </div>
+                    </div>
+ 
+                    <div class="texto-carga" id="textoCarga3">CARGANDO...</div>
+                </section>
+ 
+                <!-- ELEMENTOS COMPARTIDOS DE EXPLOSIÓN -->
+                <div class="explosion" id="explosion"></div>
+                <svg class="grietas-pantalla" id="grietasPantalla" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+                <div class="fragmentos" id="fragmentos"></div>
+                <div id="humo" class="humo-contenedor"></div>
+                <div class="destello" id="destello"></div>
+ 
+            </div>
+        </section>
+ 
+        <!-- Producto destacado del mes con llamada a compra. -->
+        <section class="obra-maestra">
+            <div class="contenido-producto">
+                <div class="subtitulo-destacado">
+                    <span class="linea-decorativa"></span>
+                    OBRA MAESTRA DEL MES
+                </div>
+                <h2 class="titulo-destacado">
+                    Limited Edition<br>
+                    <span class="texto-azul">Trululu Blessd</span>
+                </h2>
+                <p class="descripcion-destacado">
+                    Una experiencia sensorial única: Dulces masticables sabor a mora azul con un toque intenso de ácido, 
+                    diseñados en colaboración con el artista colombiano.
+                </p>
+                <div class="compra-destacado">
+                    <a href="" class="boton-adquirir">Adquirir Ahora</a>
+                    <div class="precios-destacado">
+                        <span class="precio-actual">$2.500</span>
+                        <span class="precio-anterior">$5.500</span>
+                    </div>
+                </div>
+            </div>
+            <div class="imagen-destacado">
+                <img src="assets/trululu-blessd.png" alt="Trululu Blessd Edición Limitada">
+            </div>
+        </section>
+ 
+        <!-- Galeria visual: imagen principal con boton play y miniaturas inferiores. -->
+        <section class="galeria-videos">
+            <input type="radio" name="selector-video" id="video-trululu" class="video-selector">
+            <input type="radio" name="selector-video" id="video-bombom" class="video-selector">
+            <input type="radio" name="selector-video" id="video-paleta" class="video-selector">
+            <div class="marco-video">
+                <img src="assets/principales/dulceria-video.png" alt="Video Dulcería Principal" class="video-portada">
+                <video class="video-principal video-trululu-activo" src="view/Video Gomita/video gomita 2.mp4" muted loop playsinline autoplay controls poster="assets/principales/resultado_trululu_only_macro.png"></video>
+                <video class="video-principal video-bombom-activo" src="view/Video Bom Bom/Bombom.mp4" muted loop playsinline autoplay controls poster="assets/principales/resultado_bombon_muy_cerca.png"></video>
+                <video class="video-principal video-paleta-activo" src="view/Video Paleta/paleta chocolate.mp4" muted loop playsinline autoplay controls poster="assets/principales/resultado_paleta_diagonal_final.png"></video>
+                <div class="boton-reproducir">
+                    <span class="icono-play"></span>
+                </div>
+            </div>
+            <div class="lista-miniaturas">
+                <label for="video-trululu" class="miniatura-item miniatura-trululu" aria-label="Ver video Trululu">
+                    <img src="assets/principales/resultado_trululu_only_macro.png" alt="Miniatura Trululu">
+                </label>
+                <label for="video-bombom" class="miniatura-item miniatura-bombom" aria-label="Ver video Bom Bom">
+                    <img src="assets/principales/resultado_bombon_muy_cerca.png" alt="Miniatura Chocolates">
+                </label>
+                <label for="video-paleta" class="miniatura-item miniatura-paleta" aria-label="Ver video Paleta">
+                    <img src="assets/principales/resultado_paleta_diagonal_final.png" alt="Miniatura Helados">
+                </label>
+            </div>
+        </section>
+ 
+        <!-- Banner decorativo intermedio. -->
+        <div class="banner-explosion">
+            <img src="assets/banners/explosion.png" alt="Banner Explosión">
+        </div>
+ 
+        <!-- Bloque de filtros visuales para precio, marcas y categorias. -->
+        <section class="alineador-filtros">
+            <div class="filtros-dulces">
+                <h1 class="texto-filtro">Nuestros Dulces</h1>
+                <p class="momentos-dia">Piezas seleccionadas para cada momento del día.</p>
+            </div>
+            <div class="filtros">
+                <div class="filtro-precio">
+                    <div class="cabecera-precio">
+                        <span class="etiqueta-precio">RANGO DE<br>PRECIO</span>
+                        <span class="valor-precio">$0 -$100</span>
+                    </div>
+                    <input type="range" min="0" max="100" value="35" class="control-rango">
+                </div>
+                <div class="divisor-filtro"></div>
+                <div class="filtro-categorias">
+                    <button class="boton-categoria activo">Todos</button>
+                    <button class="boton-categoria">Dulces</button>
+                    <button class="boton-categoria">Chocolates</button>
+                </div>
+                <div class="divisor-filtro"></div>
+                <div class="filtro-marcas">
+                    <span class="etiqueta-marcas">MARCAS</span>
+                    <div class="opciones-marca">
+                        <label class="opcion-marca">
+                            <input type="checkbox" name="marca" value="helados">
+                            <span class="radio-personalizado"></span>
+                            Helados
+                        </label>
+                        <label class="opcion-marca">
+                            <input type="checkbox" name="marca" value="trululu">
+                            <span class="radio-personalizado"></span>
+                            Trululu
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+ 
+        <!-- Listado de productos. -->
+        <section class="seccion-productos-wrapper">
+            <!-- Primera fila de productos. -->
+            <div class="fila-productos">
+                <div class="tarjeta-producto">
+                    <div class="tarjeta-imagen-contenedor">
+                        <img src="assets/imagenes-productos/trululu/fondo-trululu.png" alt="Fondo Trululu" class="tarjeta-imagen-fondo">
+                        <img src="assets/imagenes-productos/trululu/producto-trululu.png" alt="Trululu Blessd" class="tarjeta-imagen-producto">
+                    </div>
+                    <div class="tarjeta-info">
+                        <h3 class="tarjeta-titulo">Trululu Blessd</h3>
+                        <p class="tarjeta-unidades">Unidades: 17</p>
+                    </div>
+                    <a href="" class="boton-ver-mas">Ver Mas</a>
+                </div>
+                <div class="tarjeta-producto">
+                    <div class="tarjeta-imagen-contenedor">
+                        <img src="assets/imagenes-productos/choco-krispi/fondo-chocoKrispi.png" alt="Fondo Choco Krispi" class="tarjeta-imagen-fondo">
+                        <img src="assets/imagenes-productos/choco-krispi/productoo-chocoKrispi.png" alt="Choco Krispi" class="tarjeta-imagen-producto">
+                    </div>
+                    <div class="tarjeta-info">
+                        <h3 class="tarjeta-titulo">Choco Krispi</h3>
+                        <p class="tarjeta-unidades">Unidades: 17</p>
+                    </div>
+                    <a href="" class="boton-ver-mas">Ver Mas</a>
+                </div>
+                <div class="tarjeta-producto">
+                    <div class="tarjeta-imagen-contenedor">
+                        <img src="assets/imagenes-productos/gol/fondo-gol.png" alt="Fondo Gol" class="tarjeta-imagen-fondo">
+                        <img src="assets/imagenes-productos/gol/producto-gol.png" alt="Gol Jet" class="tarjeta-imagen-producto">
+                    </div>
+                    <div class="tarjeta-info">
+                        <h3 class="tarjeta-titulo">Gol Jet</h3>
+                        <p class="tarjeta-unidades">Unidades: 17</p>
+                    </div>
+                    <a href="" class="boton-ver-mas">Ver Mas</a>
+                </div>
+                <div class="tarjeta-producto">
+                    <div class="tarjeta-imagen-contenedor">
+                        <img src="assets/imagenes-productos/wafer/fondo-wafer.png" alt="Fondo Wafer" class="tarjeta-imagen-fondo">
+                        <img src="assets/imagenes-productos/wafer/producto-wafer.png" alt="Wafer Jet" class="tarjeta-imagen-producto">
+                    </div>
+                    <div class="tarjeta-info">
+                        <h3 class="tarjeta-titulo">Wafer Jet</h3>
+                        <p class="tarjeta-unidades">Unidades: 17</p>
+                    </div>
+                    <a href="" class="boton-ver-mas">Ver Mas</a>
+                </div>
+            </div>
+ 
+            <!-- Segunda fila de productos. -->
+            <div class="fila-productos">
+                <div class="tarjeta-producto">
+                    <div class="tarjeta-imagen-contenedor">
+                        <img src="assets/imagenes-productos/fresa/fondo-fresa.png" alt="Fondo Fresa" class="tarjeta-imagen-fondo">
+                        <img src="assets/imagenes-productos/fresa/jet-fresa.png" alt="Fresas Jet" class="tarjeta-imagen-producto">
+                    </div>
+                    <div class="tarjeta-info">
+                        <h3 class="tarjeta-titulo">Fresas Jet</h3>
+                        <p class="tarjeta-unidades">Unidades: 17</p>
+                    </div>
+                    <a href="" class="boton-ver-mas">Ver Mas</a>
+                </div>
+                <div class="tarjeta-producto">
+                    <div class="tarjeta-imagen-contenedor">
+                        <img src="assets/imagenes-productos/galleta/fondo-galleta.png" alt="Fondo Galleta" class="tarjeta-imagen-fondo">
+                        <img src="assets/imagenes-productos/galleta/producto-galleta.png" alt="Galleta Arequipe" class="tarjeta-imagen-producto">
+                    </div>
+                    <div class="tarjeta-info">
+                        <h3 class="tarjeta-titulo">Galleta Arequipe</h3>
+                        <p class="tarjeta-unidades">Unidades: 17</p>
+                    </div>
+                    <a href="" class="boton-ver-mas">Ver Mas</a>
+                </div>
+                <div class="tarjeta-producto">
+                    <div class="tarjeta-imagen-contenedor">
+                        <img src="assets/imagenes-productos/chocolatina/fondo-chocolatina.png" alt="Fondo Chocolatina" class="tarjeta-imagen-fondo">
+                        <img src="assets/imagenes-productos/chocolatina/producto-chocolatina.png" alt="Chocolatina Jet" class="tarjeta-imagen-producto">
+                    </div>
+                    <div class="tarjeta-info">
+                        <h3 class="tarjeta-titulo">Chocolatina Jet</h3>
+                        <p class="tarjeta-unidades">Unidades: 17</p>
+                    </div>
+                    <a href="" class="boton-ver-mas">Ver Mas</a>
+                </div>
+                <div class="tarjeta-producto">
+                    <div class="tarjeta-imagen-contenedor">
+                        <img src="assets/imagenes-productos/choco/fondo-chocono.png" alt="Fondo Chococono" class="tarjeta-imagen-fondo">
+                        <img src="assets/imagenes-productos/choco/producto-choco.png" alt="Chococono Class" class="tarjeta-imagen-producto">
+                    </div>
+                    <div class="tarjeta-info">
+                        <h3 class="tarjeta-titulo">Chococono Class</h3>
+                        <p class="tarjeta-unidades">Unidades: 17</p>
+                    </div>
+                    <a href="" class="boton-ver-mas">Ver Mas</a>
+                </div>
+            </div>
+        </section>
+    </main>
+ 
+    <!-- Pie de pagina con enlaces legales/contacto y redes sociales. -->
+    <footer class="pie-pagina">
+        <span class="pie-marca">DULCERÍA ADSO</span>
+ 
+        <!-- Enlaces informativos del footer. -->
+        <nav class="pie-enlaces">
+            <a href="">Política de privacidad</a>
+            <a href="">Información de envío</a>
+            <a href="">Términos de venta</a>
+            <a href="">Contacta con nosotros</a>
+        </nav>
+ 
+        <!-- Iconos SVG de redes sociales, todos con el mismo estilo circular desde CSS. -->
+        <div class="pie-social">
+            <a href="" class="icono-social" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                    <circle cx="12" cy="12" r="4"/>
+                    <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/>
+                </svg>
+            </a>
+            <a href="" class="icono-social" aria-label="WhatsApp">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+                </svg>
+            </a>
+            <a href="" class="icono-social" aria-label="YouTube">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+            </a>
+            <a href="" class="icono-social" aria-label="X">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.742l7.733-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25z"/>
+                </svg>
+            </a>
+            <a href="" class="icono-social" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                </svg>
+            </a>
+        </div>
+    </footer>
+ 
+    <!-- JS del slider/banner (antes index2.js), fusionado y adaptado -->
+    <script src="./banner-js-avance2/banner-js-avance/primera idea/index2.js"></script>
+</body>
+</html>
+ 

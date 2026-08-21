@@ -1,0 +1,2019 @@
+/* Reset minimo para evitar margenes inesperados y hacer mas predecible el ancho de cajas. */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+ 
+/* Estilos generales del documento. */
+body {
+    background-color: #EDE3D8;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    overflow-x: hidden;
+}
+ 
+/* Header base: fijo arriba. En movil solo muestra logo + boton hamburguesa. */
+header {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    background: linear-gradient(to right, #e7e0d6, #f2e7d9b7);
+    min-height: 96px;
+    padding: 10px 18px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 3000;
+}
+ 
+/* Espacio superior para que el header fijo no cubra el banner ni el contenido. */
+main {
+    padding-top: 96px;
+}
+ 
+/* Checkbox invisible que permite abrir/cerrar el menu movil sin JavaScript. */
+.menu-toggle {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+ 
+/* Boton hamburguesa: visible en movil cuando el menu esta cerrado. */
+.boton-menu {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+}
+ 
+/* Lineas internas del icono hamburguesa. */
+.boton-menu span {
+    width: 20px;
+    height: 2px;
+    border-radius: 999px;
+    background-color: #4A2506;
+}
+ 
+/* La X de cierre se mantiene oculta hasta que el menu movil esta abierto. */
+.cerrar-menu {
+    display: none;
+}
+ 
+/* Estilo comun para los enlaces del header. */
+header a {
+    color: #4A2506;
+    font-size: 20px;
+    font-weight: 600;
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+ 
+/* display: contents permite que los grupos del nav participen en el layout del header. */
+.navegacion {
+    display: contents;
+}
+ 
+/* En movil los enlaces se ocultan y solo aparecen dentro del overlay. */
+.enlaces-izquierda,
+.enlaces-derecha {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+ 
+/* Contenedor del logo central. */
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+ 
+.logo img {
+    width: 86px;
+    height: auto;
+}
+ 
+/* Marca visual del enlace activo. */
+.enlace-activo {
+    border-bottom: 2px solid #D4731A;
+}
+ 
+/* Iconos de acciones del header; ocultos en movil cerrado. */
+.iconos {
+    display: none;
+    align-items: center;
+    gap: 28px;
+    margin: 0;
+    justify-content: center;
+}
+ 
+/* Menu movil abierto: cubre toda la pantalla y queda por encima del contenido. */
+@media (max-width: 767px) {
+    .menu-toggle:checked ~ .navegacion  {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        width: 100%;
+        min-height: 100vh;
+        padding: 88px 24px;
+        background-color: rgba(237, 227, 216, 0.86);
+        backdrop-filter: blur(8px);
+    }
+ 
+    /* Al abrir el menu se muestran enlaces e iconos dentro del overlay. */
+    .menu-toggle:checked ~ .navegacion .enlaces-izquierda,
+    .menu-toggle:checked ~ .navegacion .enlaces-derecha,
+    .menu-toggle:checked ~ .iconos {
+        display: flex;
+    }
+ 
+    /* La hamburguesa desaparece para que el cierre ocurra solo con la X. */
+    .menu-toggle:checked ~ .boton-menu {
+        display: none;
+    }
+ 
+    /* Boton de cierre dentro del overlay movil. */
+    .menu-toggle:checked ~ .cerrar-menu {
+        position: fixed;
+        right: 18px;
+        top: 18px;
+        z-index: 3003;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background-color: rgba(248, 239, 231, 0.75);
+        color: #4A2506;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-size: 18px;
+        font-weight: 800;
+        cursor: pointer;
+    }
+ 
+    /* El logo queda solo en el header cerrado, no duplicado dentro del overlay. */
+    .menu-toggle:checked ~ .navegacion .logo {
+        display: none;
+    }
+ 
+    /* Grupo principal de enlaces dentro del overlay. */
+    .menu-toggle:checked ~ .navegacion .enlaces-izquierda {
+        position: static;
+        width: 100%;
+        flex-direction: column;
+        gap: 16px;
+        padding: 0;
+        background-color: transparent;
+        box-shadow: none;
+    }
+ 
+    /* Enlace secundario centrado dentro del overlay. */
+    .menu-toggle:checked ~ .navegacion .enlaces-derecha {
+        position: static;
+        width: 100%;
+        justify-content: center;
+        padding: 0;
+        background-color: transparent;
+        box-shadow: none;
+    }
+ 
+    .menu-toggle:checked ~ .navegacion a {
+        font-size: 24px;
+        line-height: 1.2;
+    }
+ 
+    /* Iconos del header colocados bajo la navegacion del overlay. */
+    .menu-toggle:checked ~ .navegacion a {
+        font-size: 24px;
+        line-height: 1.2;
+    }
+ 
+    /* Iconos del header colocados bajo la navegacion del overlay. */
+    .menu-toggle:checked ~ .iconos {
+        position: fixed;
+        left: 0;
+        right: 0;
+        top: calc(50% + 112px);
+        width: 100%;
+        padding: 0 24px;
+        background-color: transparent;
+        box-shadow: none;
+        z-index: 3002;
+    }
+}
+ 
+/* Enlaces que envuelven los iconos de pedidos/carrito/usuario. */
+.iconos a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+ 
+.iconos img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}
+ 
+/* ============ BANNER / SLIDER PRINCIPAL ============ */
+/* Fusion del slider (antes index2.html/css/js): contenedor con altura propia
+   dentro del flujo normal de la pagina, en vez de una pantalla aparte de 100vw/100vh.
+   El body ya NO usa overflow:hidden global (eso rompia el scroll de toda la pagina);
+   ese overflow ahora vive solo en .seccion-banner-slider. */
+.seccion-banner-slider {
+    position: relative;
+    width: 100%;
+    height: 470px;
+    overflow: visible;
+    background: #050923;
+    font-family: Arial, Helvetica, sans-serif;
+}
+ 
+.seccion-banner-slider .anuncio {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+ 
+    background:
+        radial-gradient(
+            circle at center,
+            #173c82 0%,
+            #07112e 45%,
+            #020510 100%
+        );
+}
+ 
+/* Screen shake (temblor de impacto) */
+.seccion-banner-slider .anuncio.temblando {
+    animation: temblorPantalla .9s cubic-bezier(.36, .07, .19, .97) both;
+}
+ 
+@keyframes temblorPantalla {
+    0%   { transform: translate(0, 0); }
+    5%   { transform: translate(-18px, -12px) rotate(-.8deg); }
+    10%  { transform: translate(16px, 10px) rotate(.8deg); }
+    16%  { transform: translate(-15px, 13px) rotate(-.6deg); }
+    22%  { transform: translate(13px, -11px) rotate(.6deg); }
+    30%  { transform: translate(-11px, 9px); }
+    38%  { transform: translate(9px, -8px); }
+    46%  { transform: translate(-7px, 6px); }
+    55%  { transform: translate(6px, -5px); }
+    65%  { transform: translate(-4px, 3px); }
+    75%  { transform: translate(3px, -2px); }
+    85%  { transform: translate(-2px, 1px); }
+    95%  { transform: translate(1px, -1px); }
+    100% { transform: translate(0, 0); }
+}
+ 
+/* Escenas */
+.seccion-banner-slider .escena {
+    --color-principal: #27bff4;
+    --color-secundario: #00d9ff;
+    --color-terciario: #168aff;
+    --color-fondo-glow: #1553a0;
+ 
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+ 
+    opacity: 0;
+    transform: scale(1.08);
+    z-index: 1;
+    pointer-events: none;
+ 
+    transition:
+        opacity .6s ease,
+        transform .6s ease;
+}
+ 
+.seccion-banner-slider .escena.activa {
+    opacity: 1;
+    transform: scale(1);
+    z-index: 5;
+    pointer-events: auto;
+}
+ 
+.seccion-banner-slider .escena.sin-transicion {
+    transition: none !important;
+}
+ 
+/* Colores por escena */
+.seccion-banner-slider .escena-dos {
+    --color-principal: #ff3fa4;
+    --color-secundario: #ff5ec4;
+    --color-terciario: #c9198f;
+    --color-fondo-glow: #a01562;
+}
+ 
+.seccion-banner-slider .escena-tres {
+    --color-principal: #2ef47a;
+    --color-secundario: #6bffb0;
+    --color-terciario: #12b85a;
+    --color-fondo-glow: #0d8a45;
+}
+ 
+/* Contenido de texto */
+.seccion-banner-slider .contenido {
+    position: absolute;
+    left: 6%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42%;
+    max-width: 380px;
+    z-index: 10;
+}
+ 
+.seccion-banner-slider .titulo-pequeno {
+    color: #48d7ff;
+    font-weight: bold;
+    letter-spacing: 4px;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+ 
+.seccion-banner-slider .contenido h1 {
+    color: white;
+    /* Tamaño reducido respecto al original (pensado para 100vh) para que quepa en un banner */
+    font-size: clamp(29px, 4.5vw, 56px);
+    line-height: .95;
+    font-weight: 900;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+ 
+.seccion-banner-slider .contenido h1 span {
+    color: var(--color-principal);
+    text-shadow:
+        0 0 8px var(--color-principal),
+        0 0 22px var(--color-terciario);
+}
+ 
+.seccion-banner-slider .descripcion {
+    margin-top: 14px;
+    color: #d8efff;
+    font-size: 15px;
+    line-height: 1.5;
+    max-width: 320px;
+}
+ 
+/* Círculo del producto */
+.seccion-banner-slider .orbita-producto {
+    position: absolute;
+    left: 74%;
+    top: 50%;
+    width: min(36vw, 390px);
+    height: min(36vw, 390px);
+    transform: translate(-50%, -50%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+ 
+.seccion-banner-slider .canvas-electrico {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+ 
+.seccion-banner-slider .contenedor-producto {
+    position: absolute;
+    width: 60%;
+    height: 60%;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+ 
+    background:
+        radial-gradient(
+            circle,
+            color-mix(in srgb, var(--color-secundario) 70%, #07528a) 0%,
+            var(--color-fondo-glow) 55%,
+            #031f48 100%
+        );
+ 
+    box-shadow:
+        0 0 22px var(--color-secundario),
+        0 0 55px color-mix(in srgb, var(--color-secundario) 70%, transparent);
+ 
+    overflow: hidden;
+    z-index: 3;
+ 
+    transition:
+        transform .35s ease,
+        opacity .25s ease;
+}
+ 
+.seccion-banner-slider .contenedor-producto img {
+    width: 85%;
+    object-fit: contain;
+    filter: drop-shadow(0 14px 10px rgba(0, 0, 0, .35));
+}
+ 
+.seccion-banner-slider .contenedor-producto.cargando {
+    animation: vibrar .08s infinite;
+}
+ 
+@keyframes vibrar {
+    0%   { transform: translate(-50%, -50%) rotate(-2deg); }
+    50%  { transform: translate(-50%, -50%) rotate(2deg); }
+    100% { transform: translate(-50%, -50%) rotate(-2deg); }
+}
+ 
+.seccion-banner-slider .texto-carga {
+    position: absolute;
+    bottom: 6%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--color-secundario);
+    font-weight: bold;
+    letter-spacing: 4px;
+    font-size: 13px;
+    text-shadow: 0 0 8px var(--color-secundario);
+    z-index: 20;
+}
+ 
+.seccion-banner-slider .explosion {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 501;
+    overflow: visible;
+}
+ 
+.seccion-banner-slider .pieza-dulce {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    /* Tamaño reducido respecto al original (90px) para el banner */
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    transform: translate(-50%, -50%) scale(.25) rotate(0deg);
+    opacity: 1;
+    pointer-events: none;
+    z-index: 300;
+    will-change: left, top, transform, opacity;
+    filter: drop-shadow(0 0 12px var(--color-secundario));
+}
+ 
+.seccion-banner-slider .pieza-saliendo {
+    animation: piezaSalida .65s cubic-bezier(.15, .8, .25, 1) forwards;
+}
+ 
+@keyframes piezaSalida {
+    0% {
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%) scale(.25) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        left: var(--salida-x);
+        top: var(--salida-y);
+        transform: translate(-50%, -50%) scale(1.25) rotate(var(--rotacion));
+        opacity: 1;
+    }
+}
+ 
+.seccion-banner-slider .pieza-atrapada {
+    animation: piezaLatigoCurva .85s cubic-bezier(.18, .8, .2, 1) forwards;
+}
+ 
+@keyframes piezaLatigoCurva {
+    0% {
+        left: var(--salida-x);
+        top: var(--salida-y);
+        transform: translate(-50%, -50%) scale(1.25) rotate(var(--rotacion));
+        opacity: 1;
+    }
+    35% {
+        left: var(--control-x);
+        top: var(--control-y);
+        transform: translate(-50%, -50%) scale(1.5) rotate(calc(var(--rotacion) + 180deg));
+        filter: brightness(2.2) drop-shadow(0 0 20px var(--color-secundario));
+    }
+    70% {
+        left: var(--centro-x);
+        top: var(--centro-y);
+        transform: translate(-50%, -50%) scale(.5) rotate(calc(var(--rotacion) + 540deg));
+        opacity: 1;
+    }
+    100% {
+        left: var(--centro-x);
+        top: var(--centro-y);
+        transform: translate(-50%, -50%) scale(.05) rotate(calc(var(--rotacion) + 720deg));
+        opacity: 0;
+    }
+}
+ 
+/* SVG del látigo: se mantiene "fixed" a la ventana; el trazo va de la pieza
+   al centro del producto, ambos visibles dentro del banner. */
+.latigo-electrico {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 280;
+}
+ 
+.latigo-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+ 
+.camino-trueno-glow {
+    fill: none;
+    stroke: var(--latigo-color, #00d9ff);
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 10px var(--latigo-color, #00d9ff))
+            drop-shadow(0 0 20px var(--latigo-color, #00d9ff));
+    opacity: 0.9;
+}
+ 
+.camino-trueno-nucleo {
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 4px #ffffff);
+}
+ 
+.impacto-trueno {
+    position: fixed;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 0 16px #ffffff,
+                0 0 28px var(--latigo-color, #00d9ff),
+                0 0 40px var(--latigo-color, #00d9ff);
+    transform: translate(-50%, -50%) scale(1);
+    pointer-events: none;
+    z-index: 281;
+    animation: estallidoRayo 0.25s ease-out forwards;
+}
+ 
+@keyframes estallidoRayo {
+    0%   { transform: translate(-50%, -50%) scale(0.2); opacity: 1; }
+    50%  { transform: translate(-50%, -50%) scale(2); opacity: 0.9; }
+    100% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+}
+ 
+.nudo-electrico {
+    position: fixed;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: 3px solid var(--latigo-color);
+    transform: translate(-50%, -50%) scale(.2);
+    opacity: 0;
+    box-shadow:
+        0 0 8px var(--latigo-color),
+        0 0 22px var(--latigo-color),
+        inset 0 0 12px var(--latigo-color);
+    animation: atraparPieza .45s ease-out forwards;
+    pointer-events: none;
+    z-index: 282;
+}
+ 
+@keyframes atraparPieza {
+    0%   { opacity: 0; transform: translate(-50%, -50%) scale(.2) rotate(0deg); }
+    45%  { opacity: 1; transform: translate(-50%, -50%) scale(1.3) rotate(180deg); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(.7) rotate(360deg); }
+}
+ 
+.seccion-banner-slider .destello {
+    position: absolute;
+    inset: 0;
+    background: white;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 500;
+}
+ 
+.seccion-banner-slider .destello.activo {
+    animation: destellar .45s ease;
+}
+ 
+@keyframes destellar {
+    0%   { opacity: 1; }
+    40%  { opacity: .9; }
+    100% { opacity: 0; }
+}
+ 
+.seccion-banner-slider .grietas-pantalla {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 450;
+    opacity: 0;
+}
+ 
+.seccion-banner-slider .grietas-pantalla.activo {
+    opacity: 1;
+}
+ 
+.seccion-banner-slider .linea-grieta {
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: .35;
+    filter: drop-shadow(0 0 2px var(--grieta-color, #fff));
+    opacity: 0;
+}
+ 
+.seccion-banner-slider .linea-grieta-rama {
+    stroke-width: .2;
+}
+ 
+.seccion-banner-slider .grietas-pantalla.activo .linea-grieta {
+    animation: grietaVida .9s ease forwards;
+}
+ 
+@keyframes grietaVida {
+    0%   { opacity: 0; }
+    6%   { opacity: 1; }
+    65%  { opacity: .85; }
+    100% { opacity: 0; }
+}
+ 
+.seccion-banner-slider .fragmentos {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 260;
+}
+ 
+.seccion-banner-slider .fragmento-vidrio {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 18px;
+    height: 18px;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, .95),
+        rgba(255, 255, 255, .05)
+    );
+    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+    opacity: 0;
+    pointer-events: none;
+    filter: drop-shadow(0 0 5px var(--frag-color, #fff));
+}
+ 
+.seccion-banner-slider .fragmento-vidrio.activo {
+    animation: fragmentoVuelo .9s cubic-bezier(.15, .7, .3, 1) forwards;
+}
+ 
+@keyframes fragmentoVuelo {
+    0% {
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%) scale(.4) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        left: var(--frag-x);
+        top: var(--frag-y);
+        transform: translate(-50%, -50%) scale(.9) rotate(var(--frag-rot));
+        opacity: 0;
+    }
+}
+ 
+.seccion-banner-slider .humo-contenedor {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 440;
+}
+ 
+.seccion-banner-slider .particula-humo {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(230, 230, 240, .55) 0%,
+        rgba(180, 180, 200, .3) 45%,
+        rgba(150, 150, 170, 0) 75%
+    );
+    filter: blur(3px);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(.3);
+}
+ 
+.seccion-banner-slider .particula-humo.activo {
+    animation: humoSubir 1.6s ease-out forwards;
+}
+ 
+@keyframes humoSubir {
+    0%   { opacity: 0; transform: translate(-50%, -50%) scale(.3); }
+    15%  { opacity: .8; }
+    60%  { opacity: .45; }
+    100% {
+        opacity: 0;
+        transform:
+            translate(
+                calc(-50% + var(--humo-x)),
+                calc(-50% + var(--humo-y))
+            )
+            scale(var(--humo-escala));
+    }
+}
+ 
+@media (max-width: 900px) {
+    .seccion-banner-slider {
+        height: auto;
+        min-height: 560px;
+    }
+ 
+    .seccion-banner-slider .contenido {
+        left: 5%;
+        top: 12%;
+        transform: none;
+        width: 90%;
+        max-width: none;
+        text-align: center;
+    }
+ 
+    .seccion-banner-slider .contenido h1 {
+        font-size: 34px;
+    }
+ 
+    .seccion-banner-slider .descripcion {
+        margin: 14px auto;
+        max-width: 320px;
+    }
+ 
+    .seccion-banner-slider .orbita-producto {
+        left: 50%;
+        top: 62%;
+        width: 260px;
+        height: 260px;
+    }
+ 
+    .seccion-banner-slider .pieza-dulce {
+        width: 40px;
+        height: 40px;
+    }
+}
+ 
+/* Banner intermedio de explosion visual. */
+.banner-explosion {
+    width: 100%;
+    display: flex;
+    margin-top: 54px;
+}
+ 
+.banner-explosion img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+ 
+/* ============ OBRA MAESTRA  ============ */
+/* Seccion del producto destacado; en movil se apila y en tablet/desktop pasa a fila. */
+.obra-maestra {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    background-color: #FCE7D6;
+    padding: 40px 20px;
+    margin-top: 20px;
+    text-align: center;
+}
+ 
+.contenido-producto {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: center;
+}
+ 
+/* Etiqueta pequena ubicada sobre el titulo principal. */
+.subtitulo-destacado {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #8D5B38;
+}
+ 
+.linea-decorativa {
+    width: 24px;
+    height: 2px;
+    background-color: #8D5B38;
+}
+ 
+.titulo-destacado {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 32px;
+    line-height: 1.15;
+    font-weight: 700;
+    color: #4A2506;
+}
+ 
+.texto-azul {
+    color: #007BC4;
+}
+ 
+.descripcion-destacado {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+    color: #5C3D2E;
+}
+ 
+.compra-destacado {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+ 
+.boton-adquirir {
+    background-color: #0A4C4F;
+    color: #ffffff;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+ 
+.precios-destacado {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 8px;
+}
+ 
+.precio-actual {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #4A2506;
+}
+ 
+.precio-anterior {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 16px;
+    color: #A68A78;
+    text-decoration: line-through;
+}
+ 
+.imagen-destacado {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 260px;
+    height: 260px;
+    background-color: #FCD7C0;
+    border-radius: 50%;
+}
+ 
+.imagen-destacado img {
+    width: 80%;
+    height: auto;
+    transform-origin: center;
+    transition: transform 0.45s ease;
+}
+ 
+.imagen-destacado img:hover {
+    animation: giro-suave-producto 1.3s ease-in-out infinite alternate;
+}
+ 
+@keyframes giro-suave-producto {
+    from {
+        transform: rotate(7deg) translateX(4px);
+    }
+    to {
+        transform: rotate(-7deg) translateX(-4px);
+    }
+}
+ 
+/* ============ GALERÍA DE VIDEOS ============ */
+/* Galeria con marco principal y miniaturas circulares. */
+.galeria-videos {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px 0 20px;
+    margin-top: 20px;
+}
+ 
+.video-selector {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+ 
+.video-selector {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+ 
+.marco-video {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+ 
+.video-portada,
+.video-portada,
+.video-principal {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+ 
+.video-principal {
+    display: none;
+}
+ 
+#video-trululu:checked ~ .marco-video .video-trululu-activo,
+#video-bombom:checked ~ .marco-video .video-bombom-activo,
+#video-paleta:checked ~ .marco-video .video-paleta-activo {
+    display: block;
+}
+ 
+#video-trululu:checked ~ .marco-video .video-portada,
+#video-bombom:checked ~ .marco-video .video-portada,
+#video-paleta:checked ~ .marco-video .video-portada {
+    display: none;
+}
+ 
+#video-trululu:checked ~ .marco-video .boton-reproducir,
+#video-bombom:checked ~ .marco-video .boton-reproducir,
+#video-paleta:checked ~ .marco-video .boton-reproducir {
+    display: none;
+}
+ 
+.video-principal {
+    display: none;
+}
+ 
+#video-trululu:checked ~ .marco-video .video-trululu-activo,
+#video-bombom:checked ~ .marco-video .video-bombom-activo,
+#video-paleta:checked ~ .marco-video .video-paleta-activo {
+    display: block;
+}
+ 
+#video-trululu:checked ~ .marco-video .video-portada,
+#video-bombom:checked ~ .marco-video .video-portada,
+#video-paleta:checked ~ .marco-video .video-portada {
+    display: none;
+}
+ 
+#video-trululu:checked ~ .marco-video .boton-reproducir,
+#video-bombom:checked ~ .marco-video .boton-reproducir,
+#video-paleta:checked ~ .marco-video .boton-reproducir {
+    display: none;
+}
+ 
+/* Boton visual de reproduccion superpuesto sobre la imagen. */
+.boton-reproducir {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    background-color: rgba(212, 115, 26, 0.75);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    pointer-events: none;
+    opacity: 0.92;
+}
+ 
+.icono-play {
+    width: 0;
+    height: 0;
+    border-top: 14px solid transparent;
+    border-bottom: 14px solid transparent;
+    border-left: 24px solid #ffffff;
+    margin-left: 6px;
+    display: block;
+}
+ 
+.lista-miniaturas {
+    display: flex;
+    gap: 16px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+ 
+.miniatura-item {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border: 4px solid transparent;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+ 
+.miniatura-item:hover {
+    transform: scale(1.06);
+}
+ 
+#video-trululu:checked ~ .lista-miniaturas .miniatura-trululu,
+#video-bombom:checked ~ .lista-miniaturas .miniatura-bombom,
+#video-paleta:checked ~ .lista-miniaturas .miniatura-paleta {
+    border-color: #D4731A;
+    box-shadow: 0 8px 18px rgba(74, 37, 6, 0.18);
+}
+ 
+.miniatura-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+ 
+/* ============ FILTROS  ============ */
+/* Contenedor que agrupa titulo, caja de filtros y botones de categoria. */
+.alineador-filtros {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    max-width: 1240px;
+    margin: 40px auto;
+    padding: 0 16px;
+}
+ 
+.filtros-dulces {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+ 
+.texto-filtro {
+    font-size: 32px;
+    font-weight: 700;
+    color: #4A2506;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+ 
+.momentos-dia {
+    font-weight: 600;
+    color: #7F512E;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 14px;
+    white-space: normal;
+}
+ 
+/* Caja crema que agrupa precio, categorias y marcas — compacta en todas las pantallas. */
+.filtros {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background-color: #FDF2E9;
+    padding: 16px 20px;
+    border-radius: 20px;
+    width: 100%;
+    height: auto;
+}
+ 
+/* Filtro de precio con etiqueta, valor y slider compacto. */
+.filtro-precio {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+}
+ 
+.cabecera-precio {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+ 
+.etiqueta-precio {
+    color: #4A2506;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+ 
+.valor-precio {
+    color: #EA580C;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+}
+ 
+/* Slider compacto. */
+.control-rango {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    background: #FCE5D3;
+    border-radius: 2px;
+}
+ 
+.control-rango::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #EA580C;
+    cursor: pointer;
+}
+ 
+.control-rango::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #EA580C;
+    border: 2px solid #ffffff;
+    cursor: pointer;
+}
+ 
+/* Divisor vertical entre secciones; oculto en movil. */
+.divisor-filtro {
+    display: none;
+}
+ 
+.filtro-marcas {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex-shrink: 0;
+    align-items: center;
+    text-align: center;
+}
+ 
+.etiqueta-marcas {
+    color: #4A2506;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+}
+ 
+/* Marcas siempre en una sola fila horizontal. */
+.opciones-marca {
+    display: flex;
+    flex-direction: row;
+    gap: 14px;
+    flex-wrap: nowrap;
+}
+ 
+.opcion-marca {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #4A2506;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+ 
+.opcion-marca input {
+    display: none;
+}
+ 
+/* Radio visual personalizado. */
+.radio-personalizado {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #C5B09E;
+    border-radius: 50%;
+    background-color: #ffffff;
+    display: inline-block;
+    position: relative;
+    flex-shrink: 0;
+}
+ 
+.opcion-marca input:checked + .radio-personalizado {
+    border-color: #EA580C;
+}
+ 
+.opcion-marca input:checked + .radio-personalizado::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #EA580C;
+}
+ 
+/* Botones de categoria: fila en movil, todos del mismo tamaño con flex:1. */
+.filtro-categorias {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    flex-shrink: 0;
+}
+ 
+/* Todos los botones iguales: flex:1 para que se repartan el espacio disponible. */
+.boton-categoria {
+    flex: 1;
+    height: 32px;
+    border-radius: 16px;
+    border: 1.5px solid #C5B09E;
+    background-color: transparent;
+    color: #4A2506;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    white-space: nowrap;
+    padding: 0;
+}
+ 
+.boton-categoria:hover {
+    border-color: #A80024;
+    color: #A80024;
+}
+ 
+.boton-categoria.activo {
+    background-color: #A80024;
+    border-color: #A80024;
+    color: #ffffff;
+}
+ 
+/* ============ PRODUCTOS MÓVIL ============ */
+.seccion-productos-wrapper {
+    max-width: 1200px;
+    margin: 40px auto 52px;
+    padding: 0 16px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+}
+ 
+.fila-productos {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 60px;
+}
+ 
+.tarjeta-producto {
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding-bottom: 44px;
+    overflow: visible;
+    max-width: 300px;
+    margin: 0 auto;
+    width: 100%;
+    box-shadow: 0 8px 22px rgba(74, 37, 6, 0.08);
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.42s ease;
+    transform-origin: center;
+    will-change: transform;
+}
+ 
+.tarjeta-producto:hover,
+.tarjeta-producto:focus-within {
+    transform: translateY(-6px) scale(1.018);
+    box-shadow: 0 18px 34px rgba(74, 37, 6, 0.15);
+}
+ 
+.tarjeta-imagen-contenedor {
+    width: 100%;
+    height: 190px;
+}
+ 
+/* Imagen de fondo de la tarjeta. */
+.tarjeta-imagen-fondo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px 20px 0 0;
+    display: block;
+    transform-origin: center;
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+ 
+/* Imagen del producto superpuesta sobre el fondo. */
+.tarjeta-imagen-producto {
+    position: absolute;
+    object-fit: cover;
+    width: 170px;
+    height: auto;
+    right: -24px;
+    top: -22px;
+    transform-origin: center bottom;
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+ 
+.tarjeta-producto:hover .tarjeta-imagen-fondo,
+.tarjeta-producto:focus-within .tarjeta-imagen-fondo {
+    transform: scale(1.035);
+}
+ 
+.tarjeta-producto:hover .tarjeta-imagen-producto,
+.tarjeta-producto:focus-within .tarjeta-imagen-producto {
+    transform: translateY(-8px) rotate(-2deg) scale(1.055);
+}
+ 
+.tarjeta-info {
+    padding: 18px 20px 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-sizing: border-box;
+}
+ 
+/* Titulo de producto. */
+.tarjeta-titulo {
+    font-family: 'Luckiest Guy', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: #4A2506;
+    line-height: 1.2;
+}
+ 
+/* El color de unidades se mezcla con el color de cada producto para bajar la carga visual. */
+.tarjeta-unidades {
+    color: #4A2506;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+}
+ 
+.boton-ver-mas,
+.boton-ver-mas-alt {
+    position: absolute;
+    bottom: -22px;
+    left: 16px;
+    right: 16px;
+    height: 44px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    z-index: 2;
+    color: #ffffff;
+}
+ 
+/* Boton gris usado en la primera fila de tarjetas. */
+.boton-ver-mas {
+    background-color: #68615B;
+    box-shadow: 0 4px 10px rgba(74, 37, 6, 0.14);
+}
+ 
+.boton-ver-mas:hover {
+    background-color: #3a3a3a;
+    transform: translateY(2px);
+}
+ 
+/* Boton vino usado en la segunda fila de tarjetas. */
+.boton-ver-mas-alt {
+    background-color: #8F2638;
+    box-shadow: 0 4px 10px rgba(74, 37, 6, 0.14);
+}
+ 
+.boton-ver-mas-alt:hover {
+    background-color: #7d001b;
+    transform: translateY(2px);
+}
+ 
+/* ============ FOOTER BASE / MOVIL ============ */
+.pie-pagina {
+    width: 100%;
+    background-color: #C4956A;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 136px;
+    padding: 16px 20px;
+    box-sizing: border-box;
+    text-align: center;
+}
+ 
+.pie-marca {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #4A2506;
+    white-space: nowrap;
+}
+ 
+.pie-enlaces {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+}
+ 
+.pie-enlaces a {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 14px;
+    color: #4A2506;
+    text-decoration: none;
+}
+ 
+.pie-social {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+}
+ 
+/* Todos los enlaces sociales comparten el mismo contenedor para mantener cohesion visual. */
+.icono-social {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    color: #4A2506;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+}
+ 
+.icono-social svg {
+    width: 25px;
+    height: 25px;
+    display: block;
+}
+ 
+.icono-social:hover {
+    transform: scale(1.3);
+}
+ 
+ 
+/* ============ TABLET (desde 768px) ============ */
+@media (min-width: 768px) {
+    /* En tablet y escritorio se desactiva el menu hamburguesa. */
+    .boton-menu {
+        display: none;
+    }
+ 
+    /* Header horizontal con los enlaces e iconos visibles. */
+    header {
+        display: flex;
+        justify-content: center;
+        position: fixed;
+        min-height: 104px;
+        padding: 0 28px;
+    }
+ 
+    main {
+        padding-top: 104px;
+    }
+ 
+    .logo img {
+        width: 100px;
+        height: auto;
+    }
+ 
+    .logo {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+    }
+ 
+    .navegacion {
+        display: contents;
+    }
+ 
+    header a {
+        font-size: 15px;
+        padding: 10px 0;
+    }
+ 
+    .enlaces-izquierda {
+        display: flex;
+        position: absolute;
+        left: 28px;
+        top: 50%;
+        transform: translateY(-50%);
+        justify-content: flex-end;
+        gap: 20px;
+        flex-wrap: nowrap;
+    }
+ 
+    .enlaces-derecha {
+        display: flex;
+        position: absolute;
+        right: 168px;
+        top: 50%;
+        transform: translateY(-50%);
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+    }
+ 
+    .iconos {
+        display: flex;
+        position: absolute;
+        right: 28px;
+        top: 50%;
+        transform: translateY(-50%);
+        gap: 28px;
+        flex-shrink: 0;
+    }
+ 
+    .iconos img {
+        width: 24px;
+        height: 24px;
+    }
+ 
+    .obra-maestra {
+        flex-direction: row;
+        gap: 60px;
+        padding: 60px 40px;
+        text-align: left;
+    }
+ 
+    .contenido-producto {
+        align-items: flex-start;
+        max-width: 550px;
+    }
+ 
+    .compra-destacado {
+        flex-direction: row;
+    }
+ 
+    .titulo-destacado {
+        font-size: 44px;
+    }
+ 
+    .imagen-destacado {
+        width: 380px;
+        height: 380px;
+    }
+ 
+    .galeria-videos {
+        padding: 60px 40px 0;
+    }
+ 
+    .marco-video {
+        border-radius: 24px;
+    }
+ 
+    .lista-miniaturas {
+        gap: 50px;
+        margin-top: 40px;
+    }
+ 
+    .miniatura-item {
+        width: 160px;
+        height: 160px;
+    }
+ 
+    .alineador-filtros {
+        flex-direction: column;
+        gap: 16px;
+        padding: 0 24px;
+    }
+ 
+    .filtros-dulces {
+        flex-shrink: 0;
+        max-width: 100%;
+    }
+ 
+    .texto-filtro {
+        font-size: 40px;
+    }
+ 
+    .momentos-dia {
+        white-space: normal;
+        font-size: 16px;
+    }
+ 
+    /* En tablet/desktop: toda la caja en una fila, sin espacios vacíos. */
+    .filtros {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 0;
+        padding: 14px 20px;
+        width: 100%;
+        height: auto;
+    }
+ 
+    /* Precio crece para balancear el lado izquierdo. */
+    .filtro-precio {
+        flex: 1;
+        min-width: 120px;
+        max-width: 220px;
+    }
+ 
+    /* Divisor vertical. */
+    .divisor-filtro {
+        display: block;
+        width: 1px;
+        min-width: 1px;
+        background-color: #DDD;
+        align-self: stretch;
+        margin: 0 16px;
+    }
+ 
+    /* El divisor despues de marcas (ultimo hijo) se oculta. */
+    .filtro-marcas + .divisor-filtro {
+        display: none;
+    }
+ 
+    /* Categorias con su tamaño natural, sin crecer. */
+    .filtro-categorias {
+        flex: 0 0 auto;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 6px;
+    }
+ 
+    /* Botones todos del mismo tamaño fijo. */
+    .boton-categoria {
+        flex: none;
+        width: 90px;
+        height: 32px;
+        padding: 0;
+    }
+ 
+    /* Marcas crece igual que precio para balancear el lado derecho y centra su contenido. */
+    .filtro-marcas {
+        flex: 1;
+        flex-shrink: 0;
+        align-items: center;
+        text-align: center;
+        justify-content: center;
+    }
+ 
+    /* Marcas en fila horizontal. */
+    .opciones-marca {
+        flex-direction: row;
+        gap: 14px;
+    }
+ 
+    .seccion-productos-wrapper {
+        gap: 78px;
+        padding: 0 24px;
+    }
+ 
+    .fila-productos {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 50px;
+    }
+ 
+    .tarjeta-producto {
+        max-width: 100%;
+    }
+ 
+    .tarjeta-imagen-contenedor {
+        height: 220px;
+    }
+ 
+    .tarjeta-imagen-producto {
+        width: 210px;
+        right: -38px;
+        top: -30px;
+    }
+ 
+    .tarjeta-titulo {
+        font-size: 20px;
+    }
+ 
+    .tarjeta-unidades {
+        font-size: 18px;
+    }
+ 
+    .pie-pagina {
+        flex-direction: row;
+        justify-content: flex-start;
+        height: 136px;
+        min-height: 136px;
+        padding: 0 60px;
+        gap: 36px;
+        text-align: left;
+    }
+ 
+    .pie-enlaces {
+        flex-wrap: nowrap;
+        gap: 36px;
+    }
+ 
+    .pie-social {
+        margin-left: auto;
+        gap: 16px;
+    }
+}
+ 
+/* ============ DESKTOP / NORMAL (desde 1024px) ============ */
+@media (min-width: 1024px) {
+    /* Header de escritorio: 149px de alto y elementos alineados como la referencia. */
+    header {
+        display: flex;
+        align-items: center;
+        height: 149px;
+        min-height: 149px;
+        padding: 0 58px;
+    }
+ 
+    main {
+        padding-top: 149px;
+    }
+ 
+    /* Grupo izquierdo con separacion fija entre enlaces. */
+    .enlaces-izquierda {
+        position: absolute;
+        left: 58px;
+        top: 50%;
+        transform: translateY(-50%);
+        gap: clamp(34px, 5vw, 80px);
+    }
+ 
+    .enlaces-derecha {
+        position: absolute;
+        right: clamp(210px, 27vw, 379px);
+        top: 50%;
+        transform: translateY(-50%);
+    }
+ 
+    /* Logo centrado exactamente en el viewport. */
+    .logo {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+    }
+ 
+    .logo img {
+        width: 96px;
+    }
+ 
+    .iconos {
+        position: absolute;
+        right: 58px;
+        top: 50%;
+        transform: translateY(-50%);
+        gap: 80px;
+    }
+ 
+    .iconos img {
+        width: 27px;
+        height: 27px;
+    }
+ 
+    .obra-maestra {
+        padding: 80px 10%;
+    }
+ 
+    .titulo-destacado {
+        font-size: 52px;
+    }
+ 
+    .contenido-producto {
+        max-width: 550px;
+    }
+ 
+    .imagen-destacado {
+        width: 450px;
+        height: 450px;
+    }
+ 
+    .galeria-videos {
+        padding: 80px 20px 0;
+    }
+ 
+    .marco-video {
+        border-radius: 32px;
+    }
+ 
+    .lista-miniaturas {
+        gap: 80px;
+        margin-top: 54px;
+    }
+ 
+    .miniatura-item {
+        width: 240px;
+        height: 240px;
+    }
+ 
+    .alineador-filtros {
+        padding: 0 24px;
+        gap: 16px;
+    }
+ 
+    .texto-filtro {
+        font-size: 44px;
+    }
+ 
+    .momentos-dia {
+        white-space: normal;
+        font-size: 16px;
+    }
+ 
+    /* Desktop: precio más amplio, toda la barra en una línea sin espacios. */
+    .filtros {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        padding: 16px 28px;
+    }
+ 
+    /* En desktop el precio puede crecer un poco más. */
+    .filtro-precio {
+        flex: 1;
+        max-width: 260px;
+    }
+ 
+    /* Botones con ancho fijo mayor en desktop, todos iguales. */
+    .boton-categoria {
+        width: 110px;
+        height: 34px;
+    }
+ 
+    .seccion-productos-wrapper {
+        gap: 78px;
+        padding: 0 24px;
+    }
+ 
+    .fila-productos {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 78px;
+    }
+ 
+    .tarjeta-imagen-contenedor {
+        height: 220px;
+    }
+ 
+    .tarjeta-imagen-producto {
+        width: 230px;
+        right: -46px;
+        top: -36px;
+    }
+ 
+    .banner-explosion {
+        margin-top: 54px;
+    }
+}
+ 
+@media (min-width: 1024px) and (max-width: 1180px) {
+    header {
+        padding: 0 34px;
+    }
+ 
+    header a {
+        font-size: 14px;
+    }
+ 
+    .enlaces-izquierda {
+        left: 34px;
+        gap: 24px;
+    }
+ 
+    .enlaces-derecha {
+        right: 245px;
+    }
+ 
+    .iconos {
+        right: 34px;
+        gap: 34px;
+    }
+ 
+    .obra-maestra {
+        gap: 38px;
+        padding: 64px 5%;
+    }
+ 
+    .imagen-destacado {
+        width: 400px;
+        height: 400px;
+        flex: 0 0 400px;
+    }
+ 
+    .fila-productos {
+        gap: 34px;
+    }
+ 
+    .tarjeta-imagen-producto {
+        right: -22px;
+    }
+ 
+    .alineador-filtros {
+        align-items: stretch;
+        gap: 14px;
+        max-width: 1240px;
+        padding: 0 40px;
+    }
+ 
+    .filtros-dulces {
+        flex: none;
+        max-width: 100%;
+    }
+ 
+    .texto-filtro {
+        font-size: 40px;
+        line-height: 1.08;
+    }
+ 
+    .momentos-dia {
+        font-size: 14px;
+        line-height: 1.35;
+        white-space: normal;
+    }
+ 
+    .filtros {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+    }
+ 
+    .filtro-categorias {
+        width: 100%;
+    }
+ 
+    .miniatura-item {
+        width: 190px;
+        height: 190px;
+    }
+}
+ 
